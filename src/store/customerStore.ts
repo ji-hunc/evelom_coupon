@@ -34,6 +34,8 @@ export const useCustomerStore = create<CustomerState>((set, get) => ({
       const from = (page - 1) * ITEMS_PER_PAGE
       const to = from + ITEMS_PER_PAGE - 1
 
+      console.log('Fetching customers from Supabase...')
+
       let query = supabase
         .from('customer_coupons')
         .select('*', { count: 'exact' })
@@ -50,7 +52,12 @@ export const useCustomerStore = create<CustomerState>((set, get) => ({
 
       const { data, error, count } = await query
 
-      if (error) throw error
+      console.log('Supabase response:', { data, error, count })
+
+      if (error) {
+        console.error('Supabase error:', error)
+        throw error
+      }
 
       set({
         customers: data || [],
@@ -60,6 +67,7 @@ export const useCustomerStore = create<CustomerState>((set, get) => ({
         isLoading: false,
       })
     } catch (error) {
+      console.error('Failed to fetch customers:', error)
       set({
         error: error instanceof Error ? error.message : 'Failed to fetch customers',
         isLoading: false,

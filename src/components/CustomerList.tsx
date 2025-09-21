@@ -6,6 +6,7 @@ import { useAuthStore } from '@/store/authStore'
 import SearchBar from './SearchBar'
 import Pagination from './Pagination'
 import CustomerCard from './CustomerCard'
+import SessionManager from './SessionManager'
 
 export default function CustomerList() {
   const {
@@ -21,7 +22,7 @@ export default function CustomerList() {
 
   useEffect(() => {
     fetchCustomers(1)
-  }, [fetchCustomers])
+  }, [])
 
   if (isLoading && customers.length === 0) {
     return (
@@ -36,6 +37,7 @@ export default function CustomerList() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <SessionManager />
       <div className="max-w-4xl mx-auto px-4 py-6">
         <div className="flex justify-between items-center mb-6">
           <div>
@@ -54,7 +56,11 @@ export default function CustomerList() {
 
         {error && (
           <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-6">
-            {error}
+            <div className="font-medium">데이터 로드 오류:</div>
+            <div className="text-sm mt-1">{error}</div>
+            <div className="text-xs mt-2 text-red-600">
+              콘솔(F12)에서 자세한 오류를 확인하세요.
+            </div>
           </div>
         )}
 
