@@ -69,7 +69,7 @@ export default function SearchBar() {
       </div>
       {searchQuery && (
         <p className="mt-2 text-sm text-gray-600">
-          <span className="font-medium">'{searchQuery}'</span> 검색 결과
+          <span className="font-medium">&apos;{searchQuery}&apos;</span> 검색 결과
         </p>
       )}
     </div>

@@ -40,7 +40,7 @@ export const useAuthStore = create<AuthState>()(
             });
             return false;
           }
-        } catch (error) {
+        } catch {
           set({
             isAuthenticated: false,
             isLoading: false,

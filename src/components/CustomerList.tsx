@@ -10,7 +10,6 @@ import CustomerCard from './CustomerCard'
 export default function CustomerList() {
   const {
     customers,
-    currentPage,
     totalPages,
     totalCount,
     isLoading,
